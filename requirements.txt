@@ -1,0 +1,16 @@
+# Driver Drowsiness Detection System
+# ====================================
+# Required Python packages
+
+# Core computer vision library
+opencv-python>=4.8.0
+
+# Advanced face landmark detection (for full version)
+# Install with: pip install cmake && pip install dlib
+# dlib>=19.24.0
+
+# Numerical computing
+numpy>=1.24.0
+
+# Audio playback for alerts
+pygame>=2.5.0

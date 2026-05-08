@@ -1,0 +1,106 @@
+================================================================================
+                  QUICK START GUIDE - DRIVER DROWSINESS DETECTION
+================================================================================
+
+STEP 1: INSTALL PYTHON
+-----------------------
+Download Python 3.8+ from https://python.org
+
+Verify installation:
+    python --version
+
+STEP 2: INSTALL DEPENDENCIES
+-----------------------------
+Open Command Prompt/Terminal and run:
+
+    pip install opencv-python numpy pygame
+
+For Full Version (optional but recommended):
+    pip install cmake dlib
+
+STEP 3: DOWNLOAD AI MODEL (Full Version Only)
+---------------------------------------------
+The first time you run the full version, it will ask to download:
+    - File: shape_predictor_68_face_landmarks.dat
+    - Size: ~100MB
+    - Time: 2-5 minutes depending on internet speed
+
+STEP 4: RUN THE PROGRAM
+-----------------------
+Simple Version (Easier, no extra downloads):
+    python simple_drowsiness_detection.py
+
+Full Version (More Accurate):
+    python drowsiness_detection.py
+
+STEP 5: TEST THE SYSTEM
+-----------------------
+1. A camera window will open showing your face
+2. Keep your eyes open - Status should show "AWAKE" (green)
+3. Close your eyes for 2-3 seconds - Alert should trigger
+4. Press 'Q' to quit
+
+================================================================================
+                              TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "Camera not found" error
+SOLUTION: 
+    - Check USB camera connection
+    - Try a different camera index (change 0 to 1 in code)
+    - Ensure no other program is using the camera
+
+PROBLEM: "dlib installation failed"
+SOLUTION:
+    - For Windows: Install Visual Studio Build Tools first
+    - Or use the Simple Version (simple_drowsiness_detection.py)
+
+PROBLEM: Alert sound not playing
+SOLUTION:
+    - Check if alert.wav file exists
+    - Ensure system volume is not muted
+    - Try reinstalling pygame
+
+PROBLEM: Low detection accuracy
+SOLUTION:
+    - Ensure good lighting
+    - Position camera directly in front of you
+    - Adjust EAR_THRESHOLD in code (lower = more sensitive)
+
+================================================================================
+                           CONFIGURATION TIPS
+================================================================================
+
+To customize the system, edit these values in the code:
+
+FULL VERSION (drowsiness_detection.py):
+----------------------------------------
+    self.EAR_THRESHOLD = 0.21      # Lower = more sensitive
+    self.EYE_CLOSED_FRAMES = 3    # More frames = less sensitive
+    self.COOLDOWN_TIME = 5.0       # Seconds between alerts
+
+SIMPLE VERSION (simple_drowsiness_detection.py):
+-------------------------------------------------
+    self.EYE_CLOSED_FRAMES = 30   # Frames before alert
+    self.EYE_OPEN_THRESHOLD = 0.5 # Ratio of eye width to face
+
+================================================================================
+                         HARDWARE CONNECTIONS
+================================================================================
+
+ARDUINO BUZZER CONNECTION:
+--------------------------
+
+Arduino Pin 7  ------> Buzzer Signal
+Arduino 5V    ------> Buzzer VCC (if module)
+Arduino GND   ------> Buzzer GND
+
+Connect Arduino to PC via USB cable.
+
+Modify the Python code to send serial commands:
+    import serial
+    arduino = serial.Serial('COM3', 9600)  # Change COM port
+    arduino.write(b'1')  # Trigger alert
+    arduino.write(b'0')  # Stop alert
+
+================================================================================
